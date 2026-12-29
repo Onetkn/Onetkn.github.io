@@ -31,7 +31,7 @@ school:
     crest: hkustgz
     name: The Hong Kong University of Science and Technology (Guangzhou)
     detail: Red Bird MPhil Program, Artificial Intelligence
-  - when: 2023 – 2027 · Ranked 1st of 25 for graduate recommendation
+  - when: 2023 – 2027 · Graduate recommendation rank 1/25
     crest: bupt
     name: Beijing University of Posts and Telecommunications
     detail: Undergraduate in Intelligent Medical Engineering

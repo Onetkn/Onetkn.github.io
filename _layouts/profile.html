@@ -55,17 +55,19 @@ layout: base
         <h3 lang="en"><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
         <p class="authors" lang="en">{{ paper.authors }}</p>
         {% if paper.equal %}<small>* {{ ui.equal }}</small>{% endif %}
-        <div class="links">
-          <a href="{{ paper.url }}">{{ ui.paper }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-          {% if paper.code %}<a href="{{ paper.code }}">{{ ui.repo }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
-        </div>
-        <details>
-          <summary>BibTeX</summary>
-          <div class="bib">
-            <button type="button" data-copied="{{ ui.copied }}" data-select="{{ ui.select }}" hidden>{{ ui.copy }}</button>
-            <pre tabindex="0"><code>{{ paper.bib | escape }}</code></pre>
+        <div class="paper-actions">
+          <div class="links">
+            <a href="{{ paper.url }}">{{ ui.paper }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+            {% if paper.code %}<a href="{{ paper.code }}">{{ ui.repo }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
           </div>
-        </details>
+          <details>
+            <summary>BibTeX</summary>
+            <div class="bib">
+              <button type="button" data-copied="{{ ui.copied }}" data-select="{{ ui.select }}" hidden>{{ ui.copy }}</button>
+              <pre tabindex="0"><code>{{ paper.bib | escape }}</code></pre>
+            </div>
+          </details>
+        </div>
       </div>
     </article>
   {% endfor %}

@@ -114,6 +114,7 @@ nav a[aria-current] { color:var(--focus); }
 .school img { width:68px; height:auto; border-radius:50%; }
 .school img[src$="hkustgz.png"] { width:75px; margin-inline:-3px -4px; border-radius:24%; }
 :root[data-theme=dark] .school img { background:white; outline:3px solid white; }
+.school>div { align-self:start; }
 .school h3 { font-size:1.19rem; text-wrap:balance; }
 .school p { margin:6px 0 3px; font-size:.97rem; }
 .date,.byline { color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -152,12 +153,12 @@ small { color:var(--muted); font-size:.85rem; }
 .links a:hover,.back:hover,summary:hover,.contacts a:hover { text-decoration:underline; }
 .citation small { display:block; }
 .citation .links { float:left; margin:0 20px 0 0; }
-.citation details { margin-top:10px; }
+.paper-actions { margin-top:10px; display:flow-root; }
 summary { width:fit-content; overflow:hidden; list-style:none; }
 summary::-webkit-details-marker { display:none; }
 summary::after { display:inline-block; content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; margin:0 0 3px 8px; transform:rotate(45deg); }
 details[open] summary::after { transform:rotate(225deg); margin-bottom:0; }
-.bib { position:relative; grid-column:1/-1; min-width:0; margin-top:15px; }
+.bib { position:relative; clear:both; min-width:0; margin-top:15px; }
 pre { background:var(--soft); border-radius:10px; padding:22px; overflow-x:auto; font: .83rem/1.7 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
 .bib button { position:absolute; right:10px; top:10px; font-size:.8rem; background:var(--paper); color:var(--focus); border:1px solid var(--rule); border-radius:6px; padding:4px 10px; }
 .compact { grid-template-columns:1fr auto; gap:15px; }
