@@ -9,7 +9,11 @@ en:
   theme: Toggle color scheme
   top: Back to top
   research: Research experience
-  read: Explore the study
+  projects: Projects
+  read: Study & demo
+  read_project: Project & demo
+  back_projects: All projects
+  resources: Project resources
   papers: Publications & preprints
   education: Education
   honors: Honors
@@ -41,7 +45,11 @@ zh-CN:
   theme: 切换明暗主题
   top: 回到顶部
   research: 科研经历
-  read: 查看研究
+  projects: 项目经历
+  read: 研究详情与演示
+  read_project: 项目详情与演示
+  back_projects: 全部项目经历
+  resources: 相关资源
   papers: 论文与预印本
   education: 教育经历
   honors: 荣誉与奖项

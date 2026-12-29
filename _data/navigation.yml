@@ -5,6 +5,9 @@ main:
   - title: Research
     zh: 科研
     url: "#-experience"
+  - title: Projects
+    zh: 项目
+    url: "#projects"
   - title: Papers
     zh: 论文
     url: "#-publications"

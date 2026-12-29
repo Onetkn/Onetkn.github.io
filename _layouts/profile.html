@@ -27,20 +27,13 @@ layout: base
 <section id="-experience" class="block labs" aria-labelledby="research">
   <h2 id="research">{{ ui.research }}</h2>
   {% for item in page.labs %}
-    <article>
-      <a class="lab" href="{{ ui.home }}research/{{ item.slug }}/">
-        <div class="cover {{ item.slug }}" aria-hidden="true"></div>
-        <div class="lab-body">
-          <div class="lab-top">
-            <h3>{{ item.name }}</h3>
-            <span class="date">{{ item.when }}</span>
-          </div>
-          <p class="lab-info">{{ item.group }} <span>·</span> {{ item.role }}</p>
-          <p class="abstract">{{ item.detail }}</p>
-          <span class="read">{{ ui.read }} <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span>
-        </div>
-      </a>
-    </article>
+    {% include experience.html folder="research" label=ui.read %}
+  {% endfor %}
+</section>
+<section id="projects" class="block labs" aria-labelledby="project-title">
+  <h2 id="project-title">{{ ui.projects }}</h2>
+  {% for item in page.projects %}
+    {% include experience.html folder="projects" label=ui.read_project %}
   {% endfor %}
 </section>
 <section id="-publications" class="block" aria-labelledby="papers">

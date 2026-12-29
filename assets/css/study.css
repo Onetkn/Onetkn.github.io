@@ -22,6 +22,7 @@
 .essay>.back { margin:30px 0 55px; }
 .reference { padding:28px 0 32px; border-block:1px solid var(--rule); margin-top:56px; }
 .reference h2 { margin-top:0; }
+.reference .links { flex-wrap:wrap; row-gap:10px; }
 .reference h3 { margin:6px 0; }
 .study figure { --field:#08132d; --dim:#b3c2de; --light:#f5faff; --lamp:#7ee4ff; }
 .player { color:var(--light); background:var(--field); border-radius:18px; overflow:hidden; box-shadow:0 12px 30px -14px #0c245a46; }

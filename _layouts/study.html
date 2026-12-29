@@ -3,9 +3,16 @@ layout: base
 ---
 {% assign ui = site.data.interface[page.lang] %}
 {% assign paper = site.data.papers | where: 'id', page.slug_id | first %}
+{% if page.section == 'projects' %}
+  {% assign anchor = '#projects' %}
+  {% assign back = ui.back_projects %}
+{% else %}
+  {% assign anchor = '#-experience' %}
+  {% assign back = ui.back %}
+{% endif %}
 <article class="study">
   <div class="study-head">
-    <a class="back" href="{{ ui.home }}#-experience"><span aria-hidden="true">←</span> {{ ui.back }}</a>
+    <a class="back" href="{{ ui.home }}{{ anchor }}"><span aria-hidden="true">←</span> {{ back }}</a>
     <div class="byline">{{ page.lab }} <span>{{ page.dates }}</span></div>
     <h1 lang="en">{{ page.model }}</h1>
     <p class="subtitle">{{ page.subtitle }}</p>
@@ -41,6 +48,14 @@ layout: base
   <div class="essay">
     {{ content }}
     <section class="reference">
+      {% if page.resources %}
+      <h2>{{ ui.resources }}</h2>
+      <div class="links">
+        {% for resource in page.resources %}
+        <a href="{{ resource.url }}">{{ resource.label }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        {% endfor %}
+      </div>
+      {% else %}
       <h2>{{ ui.source }}</h2>
       <p class="byline">{{ paper.venue }} {{ paper.year }}{% if paper.preprint %} · {{ ui.preprint }}{% endif %}</p>
       <h3 lang="en"><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
@@ -48,7 +63,8 @@ layout: base
         <a href="{{ paper.url }}">{{ ui.paper }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
         {% if paper.code %}<a href="{{ paper.code }}">{{ ui.repo }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
       </div>
+      {% endif %}
     </section>
-    <a class="back" href="{{ ui.home }}#-experience"><span aria-hidden="true">←</span> {{ ui.back }}</a>
+    <a class="back" href="{{ ui.home }}{{ anchor }}"><span aria-hidden="true">←</span> {{ back }}</a>
   </div>
 </article>

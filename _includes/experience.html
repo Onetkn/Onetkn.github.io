@@ -1,0 +1,12 @@
+<article class="entry">
+  <div class="entry-id">
+    <h3 lang="en"><a href="{{ ui.home }}{{ include.folder }}/{{ item.slug }}/">{{ item.model }}</a></h3>
+    <span class="date">{{ item.when }}</span>
+  </div>
+  <div class="entry-body">
+    <p class="topic">{{ item.topic }}</p>
+    <p class="affiliation">{{ item.context }}</p>
+    <p class="abstract">{{ item.detail }}</p>
+    <span class="read" aria-hidden="true">{{ include.label }} <svg class="icon" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span>
+  </div>
+</article>

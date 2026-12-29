@@ -12,11 +12,11 @@
   <meta property="og:type" content="{% if page.slug_id %}article{% else %}profile{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  {% capture route %}{% if page.slug_id %}research/{{ slug }}/{% endif %}{% endcapture %}
+  {% capture route %}{% if page.slug_id %}{{ page.section | default: "research" }}/{{ slug }}/{% endif %}{% endcapture %}
   <link rel="alternate" hreflang="en" href="{{ site.url }}/{{ route }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/{{ route }}">
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ route }}">
-  <link rel="icon" type="image/svg+xml" href="/images/zl.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="/images/zl.svg?v=5">
   <script>
     try {
       const mode = localStorage.getItem('color-scheme');
@@ -24,14 +24,14 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/dm-sans-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/assets/css/profile.css?v=3.1">
+  <link rel="stylesheet" href="/assets/css/profile.css?v=5">
   <script defer src="/assets/js/profile.js?v=3"></script>
   {% if page.slug_id %}
-  <link rel="stylesheet" href="/assets/css/study.css?v=3">
+  <link rel="stylesheet" href="/assets/css/study.css?v=5">
   <script defer src="/assets/js/{{ slug }}.js?v=3"></script>
   <script defer src="/assets/js/study.js?v=3"></script>
   {% else %}
-  <link rel="preload" href="/images/ridge.webp" as="image">
+  <link rel="preload" href="/images/summit.jpg" as="image">
   {% endif %}
 </head>
 <body id="top" class="{% if page.slug_id %}detail{% else %}home{% endif %}">
@@ -39,10 +39,11 @@
   <a class="skip" href="#main">{{ ui.skip }}</a>
   <header>
     <div class="wrap bar">
-      <a class="logo" href="{{ ui.home }}" aria-label="{{ ui.name }}">
-        <svg width="66" height="42" viewBox="0 0 86 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path stroke-width="2.6" d="M11 18C7 16 17 13 29 11L48 8C50 8 48 10 43 14L7 41C2 45 4 41 9 39Q27 31 50 28M18 26L38 22"/>
-          <path stroke-width="2.8" d="M43 32C59 15 69 3 65 3C60 3 46 22 41 33Q38 41 45 39Q61 32 82 32"/>
+      <a class="logo" href="{{ ui.home }}" aria-label="{{ ui.name }}" title="Z + 一 · AI">
+        <svg width="66" height="42" viewBox="0 0 86 48" fill="currentColor" stroke="currentColor" stroke-width=".45" aria-hidden="true">
+          <path d="M13 14C7 14 9 11 14 10C21 8 31 7 39 4.7C42 4 42.5 6 40 8.5Q20 28 9 38C21 31 43 24 59 23.8C62 23.7 62 25 58 25.7C37 29 18 36 6 43C3 44.6 2 42.3 4 40Q20 23 36 8C27 10 17 10.4 12 13Z"/>
+          <path d="M38.7 5.3Q41 2.8 41.3 6.5Q39 23 42.2 42C42.5 45 39.9 46 39 42Q35.4 27 38.7 5.3Z"/>
+          <path d="M55 11Q71 5 81 5C84 5 83 7.3 81 7.7Q70 8.3 56 12.5Q52 13 55 11ZM69 8Q74 5.5 71 10Q62 25 56 40L52.6 41Q59 23 69 8M48 41Q64 35 79 36Q82 37 79 38Q64 38 48 44Q44 44 48 41Z"/>
         </svg>
         {% if page.slug_id %}<span>{{ ui.name }}</span>{% endif %}
       </a>
