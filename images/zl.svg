@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 36">
-  <path fill="#2857b5" d="M5 5h24L12 26h11l-2 5H1l17-21H3zM31 5h5l-7 21h10l-2 5H22z"/>
-  <circle fill="#da562a" cx="42" cy="28.5" r="3"/>
+<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+  <style>path {stroke:#1b201f} @media(prefers-color-scheme:dark){path{stroke:#eee}}</style>
+  <g fill="none" stroke-width="2.1">
+    <path d="M22 4C10 4 9 40 33 37C53 34 14 2 5 24C-3 43 33 36 29 13Q28 4 22 4Z"/>
+    <path transform="rotate(13 22 22)" d="M22 4C10 4 9 40 33 37C53 34 14 2 5 24C-3 43 33 36 29 13Q28 4 22 4Z"/>
+  </g>
 </svg>

@@ -5,42 +5,27 @@ redirect_from:
   - /about/
   - /about.html
 lang: en
-title: Zhengyi Liu
-other_name: 刘郑一
-description: Zhengyi Liu, undergraduate at BUPT and incoming MPhil student at HKUST(GZ). Research on LLM post-training, agents and counterfactual reasoning.
-alternate: /zh/
-switch_label: 中文
-skip: Skip to content
-nav: Main navigation
-theme: Toggle dark mode
-top: Back to top
-work: Selected work
-papers: Publications & preprints
-background: Background
-education: Education
-experience: Research experience
-honors: Selected honors
-preprint: Preprint
-equal: Equal contribution
-paper_link: Paper
-repo: Code
-data: Code & data
-report: Report
-weights: Weights
-copy: Copy
-copied: Copied
-select: Text selected
-avatar: A brown and white dog, my profile picture
-whatif:
-  field: Counterfactual reasoning
-  summary: >-
-    How far can a model follow the consequences of changing one premise? We built a benchmark of 220 open-ended questions and evaluated the causal links in each answer.
-  figure: A change at one node leads to a different sequence of consequences in a causal graph.
-fail:
-  field: Reinforcement learning
-  summary: >-
-    I trained a code model to predict program outputs. Rewarding correct state changes raised paired accuracy from 6.50% to 13.67% across 1,200 program pairs, averaged over three seeds.
-  figure: Two illustrative program traces diverge at the equality test when the comparison changes from less than to less than or equal.
+title: Zhengyi Liu · 刘郑一
+description: Zhengyi Liu, undergraduate at BUPT and incoming MPhil student at HKUST(GZ). Research on language model post-training, multimodal agents and reasoning evaluation.
+labs:
+  - when: Feb – May 2026
+    role: Research intern
+    name: Zhejiang University
+    group: MetaMind Lab
+    slug: whatifbench
+    detail: I helped build WhatIfBench to study how language models trace the consequences of a change in premise. We refined 611 candidate questions into 220 open-ended problems. I reviewed the causal graphs extracted from model answers and measured how closely the automatic scores agreed with human judgments.
+  - when: Jul 2025 – Feb 2026
+    role: Research intern
+    name: Tsinghua University
+    group: Tsinghua Laboratory of Brain and Intelligence
+    slug: crcc
+    detail: I studied whether EEG models could generalize to a new recording site without fine-tuning. I ran comparisons against LaBraM and EEGPT across a seven-site cohort of 827 participants and examined which channels and frequency bands influenced the models’ predictions.
+  - when: Sep 2024 – Aug 2025
+    role: Research intern
+    name: Beijing University of Posts and Telecommunications
+    group: Center for Artificial Intelligence in Medical Imaging
+    slug: metric-bolt
+    detail: I worked on Metric-BolT, a model that matches resting-state fMRI scans from the same person years apart. I trained the model, tuned its hyperparameters and compared it with other methods on longitudinal data from the ABCD study.
 school:
   - when: Incoming 2027
     name: The Hong Kong University of Science and Technology (Guangzhou)
@@ -48,23 +33,20 @@ school:
   - when: 2023 – 2027
     name: Beijing University of Posts and Telecommunications
     detail: Intelligent Medical Engineering, School of Artificial Intelligence · Ranked 1st of 25 for graduate recommendation
-labs:
-  - when: Feb – May 2026
-    name: MetaMind Lab, Zhejiang University
-    detail: I helped build WhatIfBench and compared automated scores with human judgments.
-  - when: Jul 2025 – Feb 2026
-    name: Tsinghua Laboratory of Brain and Intelligence, Tsinghua University
-    detail: I tested how well EEG models generalize to people and recording sites unseen during training.
-  - when: Sep 2024 – Aug 2025
-    name: Center for Artificial Intelligence in Medical Imaging, BUPT
-    detail: I trained and benchmarked Metric-BolT to identify individuals across longitudinal fMRI scans.
 awards:
-  - First-Class Academic Scholarship and Merit Student, BUPT
-  - Best Team Award, CLS–CIBR–IDG Joint Summer School
-  - National Third Prize, Global Campus AI Algorithm Competition (brain-controlled car)
-  - National Second Prize, National English Competition for College Students
+  - when: Nov 2026
+    name: Challenge Cup · China Youth Science and Technology Innovation Competition, Open Challenge Track
+    detail: Grand Prize, 2nd nationwide · Team captain
+  - when: Aug 2026
+    name: China Robot and Artificial Intelligence Competition
+    detail: National First Prize · Team captain
+  - when: HKUST(GZ)
+    name: Full Scholarship, Red Bird MPhil Program
+  - when: BUPT
+    name: First-Class Academic Scholarship
+    detail: Awarded multiple times
 ---
 
-I’m a senior at **Beijing University of Posts and Telecommunications**. In 2027, I’ll join **HKUST(GZ)** as an MPhil student in artificial intelligence.
+I study how **language models and multimodal agents** learn from feedback. My current work focuses on post-training and evaluating the reasoning behind an answer.
 
-I work on **LLM post-training** and **multimodal agents**. When an agent fails a task, how can it still learn from the steps it got right?
+I’m finishing my undergraduate degree at **BUPT** in Beijing and will join **HKUST(GZ)** as an MPhil student in 2027.

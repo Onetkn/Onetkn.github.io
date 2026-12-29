@@ -1,0 +1,58 @@
+en:
+  name: Zhengyi Liu
+  alt: 刘郑一
+  home: /
+  language: 中文
+  switch: zh-CN
+  skip: Skip to content
+  nav: Main navigation
+  theme: Toggle color scheme
+  top: Back to top
+  research: Research experience
+  read: Read more
+  papers: Publications & preprints
+  education: Education
+  honors: Honors
+  preprint: Preprint
+  equal: Equal contribution
+  paper: Paper
+  repo: Code
+  copy: Copy
+  copied: Copied
+  select: Text selected
+  back: All research
+  demo: Method walkthrough
+  play: Play
+  pause: Pause
+  replay: Replay
+  controls: Animation stages
+  source: Paper and resources
+zh-CN:
+  name: 刘郑一
+  alt: Zhengyi Liu
+  home: /zh/
+  language: EN
+  switch: en
+  skip: 跳至正文
+  nav: 站内导航
+  theme: 切换明暗主题
+  top: 回到顶部
+  research: 科研经历
+  read: 研究详情
+  papers: 论文与预印本
+  education: 教育背景
+  honors: 荣誉与奖项
+  preprint: 预印本
+  equal: 共同第一作者
+  paper: 论文
+  repo: 代码
+  copy: 复制
+  copied: 已复制
+  select: 已选中文本
+  back: 全部科研经历
+  demo: 方法演示
+  play: 播放
+  pause: 暂停
+  replay: 重播
+  controls: 演示步骤
+  source: 论文与资源

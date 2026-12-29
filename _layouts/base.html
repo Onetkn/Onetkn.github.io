@@ -1,0 +1,68 @@
+{% assign ui = site.data.interface[page.lang] %}
+{% assign slug = page.slug_id | default: "" %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="{% if page.slug_id %}article{% else %}profile{% endif %}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {% capture route %}{% if page.slug_id %}research/{{ slug }}/{% endif %}{% endcapture %}
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/{{ route }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/{{ route }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ route }}">
+  <link rel="icon" type="image/svg+xml" href="/images/zl.svg?v=2">
+  <script>
+    try {
+      const mode = localStorage.getItem('color-scheme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/css/profile.css?v=2">
+  <script defer src="/assets/js/profile.js?v=2"></script>
+  {% if page.slug_id %}
+  <link rel="stylesheet" href="/assets/css/study.css?v=2">
+  <script defer src="/assets/js/study.js?v=2"></script>
+  {% else %}
+  <script defer src="/assets/js/form.js?v=2"></script>
+  {% endif %}
+</head>
+<body id="top">
+  {% include profile-icons.html %}
+  <a class="skip" href="#main">{{ ui.skip }}</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="{{ ui.home }}" aria-label="{{ ui.name }}">
+        <svg viewBox="0 0 46 46" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+          <path id="loop" d="M22 4C10 4 9 40 33 37C53 34 14 2 5 24C-3 43 33 36 29 13Q28 4 22 4Z"/>
+          <use href="#loop" transform="rotate(10 22 22)"/><use href="#loop" transform="rotate(20 22 22)"/>
+        </svg>
+        {% if page.slug_id %}<span>{{ ui.name }}</span>{% endif %}
+      </a>
+      <nav aria-label="{{ ui.nav }}">
+        {% for item in site.data.navigation.main %}
+          <a href="{{ ui.home }}{{ item.url }}">{% if page.lang == "zh-CN" %}{{ item.zh }}{% else %}{{ item.title }}{% endif %}</a>
+        {% endfor %}
+      </nav>
+      <div class="tools">
+        <a id="language" href="{% if page.lang == 'en' %}/zh/{% else %}/{% endif %}{{ route }}" lang="{{ ui.switch }}">{{ ui.language }}</a>
+        <button id="theme" type="button" aria-label="{{ ui.theme }}" title="{{ ui.theme }}" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 3.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    {{ content }}
+  </main>
+  <footer class="wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ ui.name }}</span>
+    <a href="#top">{{ ui.top }}<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+</body>
+</html>

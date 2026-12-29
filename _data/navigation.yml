@@ -1,10 +1,13 @@
 main:
-  - title: Work
-    zh: 研究
-    url: "#work"
+  - title: Research
+    zh: 科研
+    url: "#-experience"
   - title: Papers
     zh: 论文
     url: "#-publications"
-  - title: Background
-    zh: 经历
-    url: "#background"
+  - title: Education
+    zh: 教育
+    url: "#-educations"
+  - title: Honors
+    zh: 荣誉
+    url: "#-honors-and-awards"

@@ -1,0 +1,47 @@
+---
+layout: base
+---
+{% assign ui = site.data.interface[page.lang] %}
+{% assign paper = site.data.papers | where: 'id', page.slug_id | first %}
+<article class="study">
+  <div class="study-head">
+    <a class="back" href="{{ ui.home }}#-experience"><span aria-hidden="true">←</span> {{ ui.back }}</a>
+    <div class="byline">{{ page.lab }} <span>{{ page.dates }}</span></div>
+    <h1 lang="en">{{ page.model }}</h1>
+    <p class="subtitle">{{ page.subtitle }}</p>
+    <p class="lede">{{ page.lede }}</p>
+  </div>
+  <figure id="demo" data-study="{{ page.slug_id }}" aria-label="{{ ui.demo }}">
+    <div class="stage-tabs" role="group" aria-label="{{ ui.controls }}">
+      {% for stage in page.stages %}
+        <button type="button" class="step" aria-controls="diagram" disabled>
+          <span>0{{ forloop.index }}</span>{{ stage.name }}
+        </button>
+      {% endfor %}
+    </div>
+    <canvas id="diagram" role="img" aria-label="{{ page.diagram }}" width="960" height="360">{{ page.diagram }}</canvas>
+    <div class="transport" hidden>
+      <button type="button" id="toggle" data-play="{{ ui.play }}" data-pause="{{ ui.pause }}" data-replay="{{ ui.replay }}">{{ ui.play }}</button>
+      <input type="range" min="0" max="240" value="0" step="1" id="seek" aria-label="{{ ui.demo }}">
+      <output for="seek" id="clock" aria-live="off">00:00 / 00:24</output>
+    </div>
+    <figcaption>
+      {% for stage in page.stages %}
+        <p class="explain"><b>{{ stage.name }}</b>{{ stage.note }}</p>
+      {% endfor %}
+    </figcaption>
+  </figure>
+  <div class="essay">
+    {{ content }}
+    <section class="reference">
+      <h2>{{ ui.source }}</h2>
+      <p class="byline">{{ paper.venue }} {{ paper.year }}{% if paper.preprint %} · {{ ui.preprint }}{% endif %}</p>
+      <h3 lang="en"><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
+      <div class="links">
+        <a href="{{ paper.url }}">{{ ui.paper }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        {% if paper.code %}<a href="{{ paper.code }}">{{ ui.repo }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
+      </div>
+    </section>
+    <a class="back" href="{{ ui.home }}#-experience"><span aria-hidden="true">←</span> {{ ui.back }}</a>
+  </div>
+</article>
