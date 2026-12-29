@@ -12,19 +12,26 @@ layout: base
     <p class="lede">{{ page.lede }}</p>
   </div>
   <figure id="demo" data-study="{{ page.slug_id }}" aria-label="{{ ui.demo }}">
-    <div class="stage-tabs" role="group" aria-label="{{ ui.controls }}">
-      {% for stage in page.stages %}
-        <button type="button" class="step" aria-controls="diagram" disabled>
-          <span>0{{ forloop.index }}</span>{{ stage.name }}
+    <div class="player" hidden>
+      <div class="stage-tabs" role="group" aria-label="{{ ui.controls }}">
+        {% for stage in page.stages %}
+          <button type="button" class="step" aria-controls="diagram" disabled>
+            <span>0{{ forloop.index }}</span>{{ stage.name }}
+          </button>
+        {% endfor %}
+      </div>
+      <canvas id="diagram" role="img" aria-label="{{ page.diagram }}" width="1000" height="460">{{ page.diagram }}</canvas>
+      <div class="transport" hidden>
+        <button type="button" id="toggle" data-play="{{ ui.play }}" data-pause="{{ ui.pause }}" data-replay="{{ ui.replay }}">{{ ui.play }}</button>
+        <input type="range" min="0" max="300" value="0" step="1" id="seek" aria-label="{{ ui.demo }}">
+        <output for="seek" id="clock" aria-live="off">00:00 / 00:30</output>
+        <button type="button" id="speed" title="{{ ui.speed }}" aria-label="{{ ui.speed }}">1×</button>
+        <button type="button" id="expand" data-expand="{{ ui.expand }}" data-shrink="{{ ui.shrink }}" aria-label="{{ ui.expand }}" title="{{ ui.expand }}" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="open-icon" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path class="close-icon" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></svg>
         </button>
-      {% endfor %}
+      </div>
     </div>
-    <canvas id="diagram" role="img" aria-label="{{ page.diagram }}" width="960" height="360">{{ page.diagram }}</canvas>
-    <div class="transport" hidden>
-      <button type="button" id="toggle" data-play="{{ ui.play }}" data-pause="{{ ui.pause }}" data-replay="{{ ui.replay }}">{{ ui.play }}</button>
-      <input type="range" min="0" max="240" value="0" step="1" id="seek" aria-label="{{ ui.demo }}">
-      <output for="seek" id="clock" aria-live="off">00:00 / 00:24</output>
-    </div>
+    <dialog aria-label="{{ ui.demo }}"></dialog>
     <figcaption>
       {% for stage in page.stages %}
         <p class="explain"><b>{{ stage.name }}</b>{{ stage.note }}</p>

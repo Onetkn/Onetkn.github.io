@@ -34,3 +34,25 @@ for (const button of document.querySelectorAll('.bib button')) {
     timeout = setTimeout(() => { button.textContent = label; }, 2200);
   });
 }
+
+const masthead = document.querySelector('header');
+const anchors = [...masthead.querySelectorAll('nav a')].map(link => ({
+  link, section: document.getElementById(link.hash.slice(1))
+})).filter(item => item.section);
+function updateNavigation() {
+  masthead.classList.toggle('scrolled', window.scrollY > 8);
+  if (!anchors.length) return;
+  const edge = masthead.offsetHeight + 64;
+  let active;
+  for (const entry of anchors) {
+    if (entry.section.getBoundingClientRect().top <= edge) active = entry;
+  }
+  if (window.scrollY + innerHeight >= root.scrollHeight - 2) active = anchors.at(-1);
+  for (const entry of anchors) {
+    if (entry === active) entry.link.setAttribute('aria-current','location');
+    else entry.link.removeAttribute('aria-current');
+  }
+}
+updateNavigation();
+window.addEventListener('scroll', updateNavigation, {passive:true});
+window.addEventListener('resize', updateNavigation);

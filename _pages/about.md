@@ -19,7 +19,7 @@ labs:
     name: Tsinghua University
     group: Tsinghua Laboratory of Brain and Intelligence
     slug: crcc
-    detail: I studied whether EEG models could generalize to a new recording site without fine-tuning. I ran comparisons against LaBraM and EEGPT across a seven-site cohort of 827 participants and examined which channels and frequency bands influenced the models’ predictions.
+    detail: I studied how well CRCC, an EEG model, generalizes to a new recording site without fine-tuning. I ran comparisons against LaBraM and EEGPT across a seven-site cohort of 827 participants and examined which channels and frequency bands influenced the models’ predictions.
   - when: Sep 2024 – Aug 2025
     role: Research intern
     name: Beijing University of Posts and Telecommunications
@@ -28,11 +28,13 @@ labs:
     detail: I worked on Metric-BolT, a model that matches resting-state fMRI scans from the same person years apart. I trained the model, tuned its hyperparameters and compared it with other methods on longitudinal data from the ABCD study.
 school:
   - when: Incoming 2027
+    crest: hkustgz
     name: The Hong Kong University of Science and Technology (Guangzhou)
     detail: Red Bird MPhil Program, Artificial Intelligence
-  - when: 2023 – 2027
+  - when: 2023 – 2027 · Ranked 1st of 25 for graduate recommendation
+    crest: bupt
     name: Beijing University of Posts and Telecommunications
-    detail: Intelligent Medical Engineering, School of Artificial Intelligence · Ranked 1st of 25 for graduate recommendation
+    detail: Undergraduate in Intelligent Medical Engineering
 awards:
   - when: Nov 2026
     name: Challenge Cup · China Youth Science and Technology Innovation Competition, Open Challenge Track
@@ -40,13 +42,9 @@ awards:
   - when: Aug 2026
     name: China Robot and Artificial Intelligence Competition
     detail: National First Prize · Team captain
-  - when: HKUST(GZ)
-    name: Full Scholarship, Red Bird MPhil Program
-  - when: BUPT
+  - when: Multiple years
     name: First-Class Academic Scholarship
-    detail: Awarded multiple times
+    detail: Beijing University of Posts and Telecommunications
 ---
 
-I study how **language models and multimodal agents** learn from feedback. My current work focuses on post-training and evaluating the reasoning behind an answer.
-
-I’m finishing my undergraduate degree at **BUPT** in Beijing and will join **HKUST(GZ)** as an MPhil student in 2027.
+I study **language model post-training** and **multimodal agents**. I’m interested in how models learn from execution feedback and how to tell when their reasoning goes wrong.

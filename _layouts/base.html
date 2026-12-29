@@ -16,31 +16,33 @@
   <link rel="alternate" hreflang="en" href="{{ site.url }}/{{ route }}">
   <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/{{ route }}">
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ route }}">
-  <link rel="icon" type="image/svg+xml" href="/images/zl.svg?v=2">
+  <link rel="icon" type="image/svg+xml" href="/images/zl.svg?v=3">
   <script>
     try {
       const mode = localStorage.getItem('color-scheme');
-      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+      document.documentElement.dataset.theme = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/assets/css/profile.css?v=2">
-  <script defer src="/assets/js/profile.js?v=2"></script>
+  <link rel="preload" href="/assets/fonts/dm-sans-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/profile.css?v=3">
+  <script defer src="/assets/js/profile.js?v=3"></script>
   {% if page.slug_id %}
-  <link rel="stylesheet" href="/assets/css/study.css?v=2">
-  <script defer src="/assets/js/study.js?v=2"></script>
+  <link rel="stylesheet" href="/assets/css/study.css?v=3">
+  <script defer src="/assets/js/{{ slug }}.js?v=3"></script>
+  <script defer src="/assets/js/study.js?v=3"></script>
   {% else %}
-  <script defer src="/assets/js/form.js?v=2"></script>
+  <link rel="preload" href="/images/ridge.webp" as="image">
   {% endif %}
 </head>
-<body id="top">
+<body id="top" class="{% if page.slug_id %}detail{% else %}home{% endif %}">
   {% include profile-icons.html %}
   <a class="skip" href="#main">{{ ui.skip }}</a>
   <header>
     <div class="wrap bar">
       <a class="logo" href="{{ ui.home }}" aria-label="{{ ui.name }}">
-        <svg viewBox="0 0 46 46" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
-          <path id="loop" d="M22 4C10 4 9 40 33 37C53 34 14 2 5 24C-3 43 33 36 29 13Q28 4 22 4Z"/>
-          <use href="#loop" transform="rotate(10 22 22)"/><use href="#loop" transform="rotate(20 22 22)"/>
+        <svg width="66" height="42" viewBox="0 0 86 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke-width="2.6" d="M11 18C7 16 17 13 29 11L48 8C50 8 48 10 43 14L7 41C2 45 4 41 9 39Q27 31 50 28M18 26L38 22"/>
+          <path stroke-width="2.8" d="M43 32C59 15 69 3 65 3C60 3 46 22 41 33Q38 41 45 39Q61 32 82 32"/>
         </svg>
         {% if page.slug_id %}<span>{{ ui.name }}</span>{% endif %}
       </a>
@@ -52,7 +54,8 @@
       <div class="tools">
         <a id="language" href="{% if page.lang == 'en' %}/zh/{% else %}/{% endif %}{{ route }}" lang="{{ ui.switch }}">{{ ui.language }}</a>
         <button id="theme" type="button" aria-label="{{ ui.theme }}" title="{{ ui.theme }}" hidden>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 3.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor" stroke="none"/></svg>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
         </button>
       </div>
     </div>

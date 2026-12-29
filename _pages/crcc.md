@@ -10,14 +10,14 @@ lab: Tsinghua University · Tsinghua Laboratory of Brain and Intelligence
 dates: Jul 2025 – Feb 2026
 subtitle: Generalizing EEG representations across recording sites
 lede: Hospitals use different devices and protocols and recruit different populations. If an EEG model learns to recognize a hospital, how well will it perform somewhere new?
-diagram: Simulated features arranged by site and by label, followed by the cross-site sampling ablation from Table 4.
+diagram: Simulated scalp maps, EEG traces and feature clusters illustrate site effects and pair sampling. The last scene compares balanced accuracy from Table 4.
 stages:
   - name: Site effects
-    note: Circles and diamonds identify two recording sites. Color indicates study group. The simulated points cluster by site, so the representation still carries strong information about the recording environment.
+    note: The scalp maps and EEG traces are simulated. In feature space, shape identifies the recording site and color identifies the study group. The points cluster by site even when the groups differ.
   - name: Pair sampling
-    note: The objective pulls together participants who share a label across sites and separates those with different labels at one site. These illustrative coordinates do not represent individual participants.
+    note: The solid line connects a positive pair with the same label at different sites. The dashed line connects a negative pair with different labels at one site. Watch how the simulated points regroup by label.
   - name: Held-out test
-    note: Site 1, eyes open, Table 4. Each tick marks the control without cross-site sampling. The two rows show balanced accuracy within the training sites and on the unseen site.
+    note: For the eyes-open test at site 1 (Table 4), each tick marks the baseline without cross-site sampling and each dot shows the result with it. Balanced accuracy fell 1.5 percentage points within sites and rose 4.1 points on the unseen site.
 ---
 
 ## Holding out an entire site

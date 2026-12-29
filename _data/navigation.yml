@@ -1,13 +1,13 @@
 main:
+  - title: Education
+    zh: 教育
+    url: "#-educations"
   - title: Research
     zh: 科研
     url: "#-experience"
   - title: Papers
     zh: 论文
     url: "#-publications"
-  - title: Education
-    zh: 教育
-    url: "#-educations"
   - title: Honors
     zh: 荣誉
     url: "#-honors-and-awards"

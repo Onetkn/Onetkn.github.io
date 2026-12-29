@@ -9,7 +9,7 @@ en:
   theme: Toggle color scheme
   top: Back to top
   research: Research experience
-  read: Read more
+  read: Explore the study
   papers: Publications & preprints
   education: Education
   honors: Honors
@@ -22,6 +22,9 @@ en:
   select: Text selected
   back: All research
   demo: Method walkthrough
+  speed: Playback speed
+  expand: Enlarge animation
+  shrink: Close enlarged view
   play: Play
   pause: Pause
   replay: Replay
@@ -38,9 +41,9 @@ zh-CN:
   theme: 切换明暗主题
   top: 回到顶部
   research: 科研经历
-  read: 研究详情
+  read: 查看研究
   papers: 论文与预印本
-  education: 教育背景
+  education: 教育经历
   honors: 荣誉与奖项
   preprint: 预印本
   equal: 共同第一作者
@@ -51,6 +54,9 @@ zh-CN:
   select: 已选中文本
   back: 全部科研经历
   demo: 方法演示
+  speed: 播放速度
+  expand: 放大演示
+  shrink: 退出放大
   play: 播放
   pause: 暂停
   replay: 重播
