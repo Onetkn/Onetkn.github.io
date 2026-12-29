@@ -56,3 +56,29 @@ function updateNavigation() {
 updateNavigation();
 window.addEventListener('scroll', updateNavigation, {passive:true});
 window.addEventListener('resize', updateNavigation);
+
+// Wait for the demo player to take its space before measuring the first screen.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!('IntersectionObserver' in window) ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  const incoming = new IntersectionObserver((entries, observer) => {
+    let order = 0;
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      // Skip content already high on screen after a jump or history restoration.
+      if (boundingClientRect.top < innerHeight * .3) continue;
+      target.style.setProperty('--stagger', Math.min(order++, 2) * 55 + 'ms');
+      target.classList.add('arrive');
+    }
+  });
+
+  // Keep the anchors, sticky navigation and interactive player stationary.
+  const items = document.querySelectorAll(
+    '.block > h2, .school, .entry, .record, .essay > :not(.back)'
+  );
+  for (const item of items) {
+    if (item.getBoundingClientRect().top >= innerHeight) incoming.observe(item);
+  }
+}, { once:true });
