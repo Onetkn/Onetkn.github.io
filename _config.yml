@@ -6,9 +6,10 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Zhengyi Liu (刘郑一) - Homepage"
-description              : ""
-repository               : "Onetkn.github.io"
+title                    : "Zhengyi Liu (刘郑一)"
+description              : "Zhengyi Liu studies language model post-training, multimodal agents and reasoning evaluation."
+url                      : "https://onetkn.github.io"
+repository               : "Onetkn/Onetkn.github.io"
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -23,9 +24,8 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Zhengyi Liu (刘郑一)"
   avatar           : "/images/me.jpg"
-  bio              : "Undergraduate Intelligent Medical Engineering Student at Beijing University of Posts and Telecommunications"
+  bio              : "Undergraduate at BUPT, incoming MPhil student at HKUST(GZ)"
   location         : "Beijing, China"
-  googlescholar    : "https://scholar.google.com/citations?user=YOUR_GOOGLE_SCHOLAR_ID"
   email            : "TKNone@163.com"
   links:
     - label: "Email"
@@ -40,7 +40,7 @@ author:
   flickr           :
   facebook         :
   foursquare       :
-  github           : # e.g., "github username"
+  github           : "Onetkn"
   google_plus      :
   keybase          :
   instagram        :

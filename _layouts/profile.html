@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {{ page.other_name }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta property="og:title" content="{{ page.title }} · {{ page.other_name }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/">
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  <link rel="icon" type="image/svg+xml" href="/images/zl.svg">
+  <script>
+    try {
+      const mode = localStorage.getItem('color-scheme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/css/profile.css">
+  <script defer src="/assets/js/profile.js"></script>
+</head>
+<body id="top">
+  {% include profile-icons.html %}
+  <a class="skip" href="#about-me">{{ page.skip }}</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="{{ page.title }}">
+        <img alt="" src="/images/zl.svg" width="46" height="36">
+      </a>
+      <nav aria-label="{{ page.nav }}">
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url }}">{% if page.lang == "zh-CN" %}{{ item.zh }}{% else %}{{ item.title }}{% endif %}</a>
+        {% endfor %}
+      </nav>
+      <div class="tools">
+        <a id="language" href="{{ page.alternate }}" lang="{% if page.lang == 'en' %}zh-CN{% else %}en{% endif %}">{{ page.switch_label }}</a>
+        <button id="theme" type="button" aria-label="{{ page.theme }}" title="{{ page.theme }}" hidden>
+          <svg class="icon" aria-hidden="true"><use class="moon" href="#moon"/><use class="sun" href="#sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="about-me" class="intro" aria-labelledby="name">
+      <h1 id="name">{{ page.title }} <span lang="{% if page.lang == 'en' %}zh-CN{% else %}en{% endif %}">{{ page.other_name }}</span></h1>
+      {% include profile-portrait.html %}
+      <div class="bio">{{ content }}</div>
+      <div class="contacts">
+        <a href="mailto:{{ site.author.email }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>{{ site.author.email }}</a>
+        <a href="https://github.com/{{ site.author.github }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="-news">
+      <h2 id="-news">{{ page.work }}</h2>
+      <div class="projects">
+        <article>
+          {% assign whatif = site.data.papers | where: "id", "whatif" | first %}
+          {% include causal-graph.html %}
+          <div class="project-heading">
+            <h3 lang="en">WhatIfBench</h3>
+            <span>{{ page.whatif.field }}</span>
+          </div>
+          <p>{{ page.whatif.summary }}</p>
+          <div class="links">
+            <a href="{{ whatif.url }}">{{ page.paper_link }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="{{ whatif.code }}">{{ page.data }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </article>
+        <article>
+          {% include program-trace.html %}
+          <div class="project-heading">
+            <h3 lang="en">Fail2Learn</h3>
+            <span>{{ page.fail.field }}</span>
+          </div>
+          <p>{{ page.fail.summary }}</p>
+          <div class="links">
+            <a href="https://github.com/Onetkn/Fail2Learn">{{ page.repo }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/Onetkn/Fail2Learn/blob/master/stage2/REPORT.md">{{ page.report }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/Onetkn/Fail2Learn/releases/tag/phase2-h800-v1">{{ page.weights }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="-publications" aria-labelledby="papers">
+      <h2 id="papers">{{ page.papers }}</h2>
+      {% for paper in site.data.papers %}
+        <article class="paper">
+          <div class="venue">
+            <span lang="en">{{ paper.venue }}</span>
+            <span>{{ paper.year }}{% if paper.preprint %} · {{ page.preprint }}{% endif %}</span>
+          </div>
+          <div class="citation">
+            <h3 lang="en"><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
+            <p class="authors" lang="en">{{ paper.authors }}</p>
+            {% if paper.equal %}<small>* {{ page.equal }}</small>{% endif %}
+            <div class="links">
+              <a href="{{ paper.url }}">{{ page.paper_link }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+              {% if paper.code %}<a href="{{ paper.code }}">{{ page.repo }}<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
+            </div>
+            <details>
+              <summary>BibTeX</summary>
+              <div class="bib">
+                <button type="button" data-copied="{{ page.copied }}" data-select="{{ page.select }}" hidden>{{ page.copy }}</button>
+                <pre tabindex="0"><code>{{ paper.bib | escape }}</code></pre>
+              </div>
+            </details>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+
+    <section id="background" aria-labelledby="history">
+      <h2 id="history">{{ page.background }}</h2>
+      <div class="history" id="-educations">
+        <h3>{{ page.education }}</h3>
+        <div>
+          {% for item in page.school %}
+          <div class="entry">
+            <h4>{{ item.name }}</h4>
+            <span>{{ item.when }}</span>
+            <p>{{ item.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="history" id="-experience">
+        <h3>{{ page.experience }}</h3>
+        <div>
+          {% for item in page.labs %}
+          <div class="entry">
+            <h4>{{ item.name }}</h4>
+            <span>{{ item.when }}</span>
+            <p>{{ item.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="history" id="-honors-and-awards">
+        <h3>{{ page.honors }}</h3>
+        <ul>
+          {% for award in page.awards %}<li>{{ award }}</li>{% endfor %}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ page.title }}</span>
+    <a href="#top">{{ page.top }} <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+</body>
+</html>

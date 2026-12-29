@@ -1,0 +1,47 @@
+- id: whatif
+  title: "The Illusion of What If: Evaluating the Breakdown of Counterfactual Reasoning in LLMs"
+  year: 2026
+  venue: Findings of EMNLP
+  url: https://aclanthology.org/2026.findings-emnlp.807/
+  code: https://github.com/zju-gt/WhatIfBench
+  equal: true
+  authors: Yucheng Wang*, Yuetian Du*, <strong>Zhengyi Liu*</strong>, Rongyu Zhang, Bing Zhao, Boyu Yang, Ming Kong, Lin Qu, Hu Wei, Jie Liu, Qiang Zhu
+  bib: |-
+    @inproceedings{wang-etal-2026-illusion-evaluating,
+      title = {The Illusion of What If: Evaluating the Breakdown of Counterfactual Reasoning in {LLMs}},
+      author = {Wang, Yucheng and Du, Yuetian and Liu, Zhengyi and Zhang, Rongyu and Zhao, Bing and Yang, Boyu and Kong, Ming and Qu, Lin and Wei, Hu and Liu, Jie and Zhu, Qiang},
+      booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+      year = {2026},
+      pages = {17106--17129},
+      doi = {10.18653/2026.findings-emnlp.807}
+    }
+- title: Functional fingerprinting for the developing brain using deep metric learning
+  year: 2026
+  venue: Imaging Neuroscience
+  url: https://doi.org/10.1162/IMAG.a.1112
+  code: https://github.com/CAIMI-WEIGroup/metricBolT
+  authors: Rui Xu, Shuwan Zhao, <strong>Zhengyi Liu</strong>, Qianhui Jin, Zeyao Wang, Dongxu Liu, Kun Zhao, Suyu Zhong, Jiaying Zhang, Yong Liu, Ting Qi, Yongbin Wei
+  bib: |-
+    @article{xu2026functional,
+      title = {Functional fingerprinting for the developing brain using deep metric learning},
+      author = {Xu, Rui and Zhao, Shuwan and Liu, Zhengyi and Jin, Qianhui and Wang, Zeyao and Liu, Dongxu and Zhao, Kun and Zhong, Suyu and Zhang, Jiaying and Liu, Yong and Qi, Ting and Wei, Yongbin},
+      journal = {Imaging Neuroscience},
+      volume = {4},
+      year = {2026},
+      doi = {10.1162/IMAG.a.1112}
+    }
+- title: "CRCC: Contrast-Based Robust Cross-Subject and Cross-Site Representation Learning for EEG"
+  year: 2026
+  venue: arXiv
+  preprint: true
+  url: https://arxiv.org/abs/2602.19138
+  authors: Xiaobin Wong, Zhonghua Zhao, Haoran Guo, <strong>Zhengyi Liu</strong>, Yu Wu, Feng Yan, Zhiren Wang, Sen Song
+  bib: |-
+    @misc{wong2026crcc,
+      title = {{CRCC}: Contrast-Based Robust Cross-Subject and Cross-Site Representation Learning for {EEG}},
+      author = {Wong, Xiaobin and Zhao, Zhonghua and Guo, Haoran and Liu, Zhengyi and Wu, Yu and Yan, Feng and Wang, Zhiren and Song, Sen},
+      year = {2026},
+      archivePrefix = {arXiv},
+      eprint = {2602.19138},
+      primaryClass = {q-bio.NC}
+    }

@@ -1,19 +1,10 @@
-# main links links
 main:
-  - title: "About Me"
-    url: "/#about-me"
-
-  - title: "News"
-    url: "/#-news"
-
-  - title: "Publications"
-    url: "/#-publications"
-
-  - title: "Research Experience"
-    url: "/#-experience"
-
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
-
-  - title: "Educations"
-    url: "/#-educations"
+  - title: Work
+    zh: 研究
+    url: "#work"
+  - title: Papers
+    zh: 论文
+    url: "#-publications"
+  - title: Background
+    zh: 经历
+    url: "#background"
